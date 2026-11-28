@@ -12,6 +12,16 @@ running with.
 Which laws apply is not one of them. It is chosen in the dashboard, under Selected laws, and
 every change is written to the governance log.
 
+Nor is whether searches use the
+[search questions](https://github.com/alkhatibdev/dpolens/blob/main/search-questions/README.md),
+written beside each clause of a law to help search find it. They are used unless somebody turns
+them off, and each change is written to the governance log:
+
+```bash
+docker compose exec api dpolens search-questions off
+docker compose exec api dpolens search-questions on
+```
+
 ## Changing a setting
 
 With Compose, add the setting to `.env`, next to `compose.yaml`, and start the instance again:
