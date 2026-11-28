@@ -732,10 +732,12 @@ Needs `settings.manage`.
 
 Says how the instance is set up: how long a question is kept and what is taken out of it before
 it is stored, when a dashboard session ends and how many wrong passwords mean a wait, the MCP
-server's URL and how many requests a token may make, the AI provider in use, which is none, and
-the instance's version, id and when it was set up. Each setting is fixed when the instance
-starts, so none of them changes through the API. [Configuration](/docs/configuration) lists
-them, with how to change each one.
+server's URL and how many requests a token may make, the AI provider in use, which is none, the
+instance's version, id and when it was set up, and whether searches use the search questions,
+with how many each law holds and how many of them are current. None of it changes
+through the API: each setting is fixed when the instance starts, and the search questions are
+turned off and on from the command line. [Configuration](/docs/configuration) says how to
+change each one.
 
 ## Health checks
 

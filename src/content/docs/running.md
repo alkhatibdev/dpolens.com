@@ -14,16 +14,18 @@ machines of several sizes with no network at all, running every service, with GD
 UAE's law loaded and a policy of 119 clauses published:
 
 - **Memory.** Most of it holds the embedding model, about 1 GB for each copy. The API keeps one
-  from the moment it starts. The worker loads one of its own only while it embeds a newly
-  published policy, for about half a minute, which is when the instance peaks: at 2 GB, with
-  the database, the MCP server and the dashboard. Otherwise it uses about 1.2 GB. What is left
-  of the 4 GB is for the system, Docker and the database's cache. On a Mac or on Windows, the
-  memory Docker Desktop may use, under Settings and Resources, is the machine's memory.
-- **Processors.** The first start embeds every clause of the laws in the image, once, before the
-  API starts: in about 7 minutes with 1 processor, 4 minutes with 2 and 2 minutes with 4. Later
-  starts embed only what is new, and take seconds. With 2 processors a search takes about 130
-  milliseconds, and four at once about 350 milliseconds each.
-- **Disk.** The images take 2.2 GB. The database starts at about 80 MB and grows with the
+  from the moment it starts. The worker loads one of its own only while it embeds something new,
+  a published policy for about half a minute or a law's new version for about 3 minutes, which
+  is when the instance peaks, with the database, the MCP server and the dashboard: at 2.2 GB for
+  a policy and about 2.4 GB for a law. Otherwise it uses about 1.3 GB. What is left of the 4 GB
+  is for the system, Docker and the database's cache. On a Mac or on Windows, the memory Docker
+  Desktop may use, under Settings and Resources, is the machine's memory.
+- **Processors.** The first start embeds every clause of the laws in the image, and the search
+  questions written beside them, once, before the API starts: in about 21 minutes with 1
+  processor, 11 with 2 and 6 with 4. Later starts embed only what is new, and take
+  seconds. With 2 processors a search takes about 200 milliseconds, and four at once about
+  560 milliseconds each.
+- **Disk.** The images take 2.2 GB. The database starts at about 120 MB and grows with the
   policies and the questions kept, and backups need room of their own.
 
 ## What it connects to
@@ -68,7 +70,7 @@ instance's, both `amd64` or both `arm64`. Get the code and make its `.env` as
 [Get started](/docs/get-started) does, then download the images and save them to one file:
 
 ```bash
-git clone --branch v0.2.0 https://github.com/alkhatibdev/dpolens.git
+git clone --branch v0.3.0 https://github.com/alkhatibdev/dpolens.git
 cd dpolens
 printf 'DPOLENS_OWNER_PASSWORD=%s\nDPOLENS_APP_PASSWORD=%s\n' \
   "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > .env
