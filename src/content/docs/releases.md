@@ -60,13 +60,18 @@ git checkout v0.3.0
 docker compose pull
 docker compose up -d --wait
 docker compose exec api dpolens --version
-docker compose ps
+docker compose ps -a
 ```
 
 `up` starts every service again on the release's images. Setup runs first and updates the
 database in one transaction before the API starts, so an update that fails changes nothing.
-`--wait` returns once every service is ready, and the last two commands show the release the
-instance runs and every service up, with setup exited with 0.
+`--wait` returns once every service is ready. The last two commands show the release the
+instance runs, and every service up with setup exited with 0: setup has stopped, so only `-a`
+lists it.
+
+An upgrade leaves each law at the version the instance has, even when the release's image
+carries a newer one. When the notes say it does, load the newer versions once the instance runs:
+[A newer version of a law](/docs/laws#a-newer-version-of-a-law).
 
 ### Going back
 
